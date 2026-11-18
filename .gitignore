@@ -1,0 +1,8 @@
+**/bin/
+**/obj/
+.idea/
+.vs/
+.dotnet/
+*.user
+*.bak
+*.bacpac

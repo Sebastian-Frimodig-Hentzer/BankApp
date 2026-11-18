@@ -1,0 +1,14 @@
+@page
+@model Bankapp.Pages.LoginModel
+@{
+    ViewData["Title"] = "Logga in";
+}
+<h1 class="page-heading">Logga in</h1>
+<form method="post" asp-route-returnUrl="@(Request.Query["ReturnUrl"].ToString())" class="card p-4 form-card">
+    <div asp-validation-summary="All" class="text-danger"></div>
+    <label asp-for="Email" class="form-label">E-post</label>
+    <input asp-for="Email" class="form-control mb-3" autocomplete="username" />
+    <label asp-for="Password" class="form-label">Lösenord</label>
+    <input asp-for="Password" class="form-control mb-3" autocomplete="current-password" />
+    <button class="btn btn-primary align-self-start">Logga in</button>
+</form>

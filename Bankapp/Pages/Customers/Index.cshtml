@@ -1,0 +1,63 @@
+@page
+@model Bankapp.Pages.Customers.IndexModel
+@{
+    ViewData["Title"] = "Kunder";
+}
+<h1 class="page-heading">Kunder</h1>
+<div class="row g-3 mb-4">
+    <div class="col-lg-4">
+        <form method="post" asp-page-handler="Lookup" class="card h-100 p-3">
+            <label asp-for="CustomerId" class="form-label">Kundnummer</label>
+            <div class="input-group">
+                <input asp-for="CustomerId" min="1" required class="form-control" />
+                <button class="btn btn-outline-primary">Öppna kundbild</button>
+            </div>
+            <span asp-validation-for="CustomerId" class="text-danger"></span>
+        </form>
+    </div>
+    <div class="col-lg-8">
+        <form method="get" class="card p-3">
+            <div class="row g-2 align-items-end">
+                <div class="col-sm"><label asp-for="Name" class="form-label">Namn</label><input asp-for="Name" maxlength="100" class="form-control" /></div>
+                <div class="col-sm"><label asp-for="City" class="form-label">Stad</label><input asp-for="City" maxlength="100" class="form-control" /></div>
+                <div class="col-sm-auto"><button class="btn btn-primary">Sök</button></div>
+            </div>
+        </form>
+    </div>
+</div>
+<div asp-validation-summary="ModelOnly" class="text-danger"></div>
+<span asp-validation-for="Name" class="text-danger"></span>
+<span asp-validation-for="City" class="text-danger"></span>
+<span asp-validation-for="PageNumber" class="text-danger"></span>
+<div class="card table-responsive">
+    <table class="table table-striped align-middle mb-0">
+        <thead><tr><th>Kundnummer</th><th>Personnummer</th><th>Namn</th><th>Adress</th><th>Stad</th></tr></thead>
+        <tbody>
+        @foreach (var customer in Model.Results.Items)
+        {
+            <tr>
+                <td>@customer.CustomerId</td>
+                <td>@customer.NationalId</td>
+                <td><a asp-page="Details" asp-route-id="@customer.CustomerId">@customer.Givenname @customer.Surname</a></td>
+                <td>@customer.Streetaddress</td>
+                <td>@customer.City</td>
+            </tr>
+        }
+        @if (Model.Results.Items.Count == 0)
+        {
+            <tr><td colspan="5">Inga kunder hittades.</td></tr>
+        }
+        </tbody>
+    </table>
+</div>
+<nav class="d-flex gap-3 align-items-center mt-3" aria-label="Sidor i sökresultatet">
+    @if (Model.PageNumber > 1)
+    {
+        <a class="btn btn-outline-primary" asp-route-PageNumber="@(Model.PageNumber - 1)" asp-route-Name="@Model.Name" asp-route-City="@Model.City">Föregående</a>
+    }
+    <span>Sida @Model.PageNumber</span>
+    @if (Model.Results.HasMore)
+    {
+        <a class="btn btn-outline-primary" asp-route-PageNumber="@(Model.PageNumber + 1)" asp-route-Name="@Model.Name" asp-route-City="@Model.City">Nästa</a>
+    }
+</nav>

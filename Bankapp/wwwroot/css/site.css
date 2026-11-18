@@ -1,0 +1,36 @@
+body {
+    background: #f4f7fb;
+    color: #172b43;
+}
+
+.bg-primary {
+    background-color: #113754 !important;
+}
+
+.page-heading {
+    margin-bottom: 1.75rem;
+}
+
+.page-heading h1 {
+    margin: .25rem 0;
+}
+
+.card {
+    border-color: #dce4ed;
+}
+
+.form-card {
+    max-width: 28rem;
+}
+
+.table > :not(caption) > * > * {
+    padding: .75rem 1rem;
+}
+
+.dashboard {
+    max-width: 1600px;
+}
+
+.dashboard aside .nav-link {
+    color: #113754;
+}

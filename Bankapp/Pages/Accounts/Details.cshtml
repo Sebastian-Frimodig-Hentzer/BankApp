@@ -1,0 +1,66 @@
+@page "{id:int:min(1)}"
+@using Bankapp.Data
+@model Bankapp.Pages.Accounts.DetailsModel
+@{
+    ViewData["Title"] = "Kontobild";
+}
+<header class="page-heading">
+    <a asp-page="/Customers/Index">Till kundsökning</a>
+    <h1>Konto @Model.Account.AccountId</h1>
+    <p class="mb-0">Saldo <strong>@Model.Account.Balance.ToString("N2")</strong></p>
+</header>
+
+@if (Model.Message is not null)
+{
+    <div class="alert alert-success" role="status">@Model.Message</div>
+}
+<form method="post" class="card p-3 mb-4">
+    <h2 class="h5">Ny transaktion</h2>
+    <div asp-validation-summary="All" class="text-danger"></div>
+    <div class="row g-3 align-items-end">
+        <div class="col-md">
+            <label asp-for="Kind" class="form-label">Typ</label>
+            <select asp-for="Kind" class="form-select">
+                <option value="@TransactionKind.Deposit">Insättning</option>
+                <option value="@TransactionKind.Withdrawal">Uttag</option>
+                <option value="@TransactionKind.Transfer">Överföring</option>
+            </select>
+        </div>
+        <div class="col-md">
+            <label asp-for="Amount" class="form-label">Belopp</label>
+            <input asp-for="Amount" inputmode="decimal" maxlength="20" required class="form-control" />
+        </div>
+        <div class="col-md" id="target-field">
+            <label asp-for="TargetId" class="form-label">Mottagarkonto vid överföring</label>
+            <input asp-for="TargetId" min="1" class="form-control" />
+        </div>
+        <div class="col-md-auto"><button class="btn btn-primary">Spara</button></div>
+    </div>
+</form>
+
+<h2 class="h4">Transaktioner</h2>
+<div class="card table-responsive">
+    <table class="table table-striped align-middle mb-0">
+        <thead><tr><th>Datum</th><th>Typ</th><th>Händelse</th><th class="text-end">Belopp</th><th class="text-end">Saldo efter</th></tr></thead>
+        <tbody id="transactions">
+        @foreach (var item in Model.Transactions.Items)
+        {
+            <tr><td>@item.Date.ToString("yyyy-MM-dd")</td><td>@item.Type</td><td>@item.Operation</td><td class="text-end">@item.Amount.ToString("N2")</td><td class="text-end">@item.Balance.ToString("N2")</td></tr>
+        }
+        @if (Model.Transactions.Items.Count == 0)
+        {
+            <tr><td colspan="5">Kontot har inga transaktioner.</td></tr>
+        }
+        </tbody>
+    </table>
+</div>
+@if (Model.Transactions.HasMore)
+{
+    <button type="button" id="more-transactions" class="btn btn-outline-primary mt-3"
+        data-url="@Url.Page("/Accounts/Details", "Transactions", new { id = Model.Account.AccountId })"
+        data-before="@Model.Transactions.Items[^1].TransactionId">Visa fler transaktioner</button>
+}
+<p id="transaction-status" class="mt-2" aria-live="polite"></p>
+@section Scripts {
+    <script type="module" src="~/js/account.js" asp-append-version="true"></script>
+}

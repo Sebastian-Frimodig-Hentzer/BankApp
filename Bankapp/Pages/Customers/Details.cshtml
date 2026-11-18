@@ -1,0 +1,48 @@
+@page "{id:int:min(1)}"
+@model Bankapp.Pages.Customers.DetailsModel
+@{
+    ViewData["Title"] = "Kundbild";
+    var customer = Model.Details.Customer;
+}
+<header class="page-heading">
+    <a asp-page="Index">Till kundsökning</a>
+    <h1>@customer.Givenname @customer.Surname</h1>
+    <p class="text-secondary mb-0">Kundnummer @customer.CustomerId</p>
+</header>
+<div class="row g-4">
+    <section class="col-lg-6">
+        <div class="card p-4">
+            <h2 class="h4">Kunduppgifter</h2>
+            <dl class="row mb-0">
+                <dt class="col-sm-5">Personnummer</dt><dd class="col-sm-7">@customer.NationalId</dd>
+                <dt class="col-sm-5">Födelsedatum</dt><dd class="col-sm-7">@(customer.Birthday?.ToString("yyyy-MM-dd"))</dd>
+                <dt class="col-sm-5">Kön</dt><dd class="col-sm-7">@customer.Gender</dd>
+                <dt class="col-sm-5">Adress</dt><dd class="col-sm-7">@customer.Streetaddress</dd>
+                <dt class="col-sm-5">Postnummer</dt><dd class="col-sm-7">@customer.Zipcode</dd>
+                <dt class="col-sm-5">Stad</dt><dd class="col-sm-7">@customer.City</dd>
+                <dt class="col-sm-5">Land</dt><dd class="col-sm-7">@customer.Country (@customer.CountryCode)</dd>
+                <dt class="col-sm-5">Telefon</dt><dd class="col-sm-7">@customer.Telephonecountrycode @customer.Telephonenumber</dd>
+                <dt class="col-sm-5">E-post</dt><dd class="col-sm-7">@customer.Emailaddress</dd>
+            </dl>
+        </div>
+    </section>
+    <section class="col-lg-6">
+        <div class="card p-4">
+            <h2 class="h4">Konton</h2>
+            <p>Totalt saldo <strong>@Model.Details.TotalBalance.ToString("N2")</strong></p>
+            <table class="table mb-0">
+                <thead><tr><th>Kontonummer</th><th class="text-end">Saldo</th></tr></thead>
+                <tbody>
+                @foreach (var account in Model.Details.Accounts)
+                {
+                    <tr><td><a asp-page="/Accounts/Details" asp-route-id="@account.AccountId">@account.AccountId</a></td><td class="text-end">@account.Balance.ToString("N2")</td></tr>
+                }
+                @if (Model.Details.Accounts.Count == 0)
+                {
+                    <tr><td colspan="2">Kunden har inga konton.</td></tr>
+                }
+                </tbody>
+            </table>
+        </div>
+    </section>
+</div>

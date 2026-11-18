@@ -1,0 +1,25 @@
+@page
+@model Bankapp.Pages.IndexModel
+@{
+    ViewData["Title"] = "Bankstatistik";
+}
+<header class="page-heading">
+    <h1>Bankstatistik</h1>
+    <p class="text-secondary mb-0">Kunder, konton och sammanlagt saldo per land.</p>
+</header>
+<div class="table-responsive card">
+    <table class="table table-striped align-middle mb-0">
+        <thead><tr><th>Land</th><th class="text-end">Kunder</th><th class="text-end">Konton</th><th class="text-end">Totalt saldo</th></tr></thead>
+        <tbody>
+        @foreach (var country in Model.Countries)
+        {
+            <tr>
+                <th scope="row">@(country.Country ?? "Okänt")</th>
+                <td class="text-end">@country.Customers.ToString("N0")</td>
+                <td class="text-end">@country.Accounts.ToString("N0")</td>
+                <td class="text-end">@country.Balance.ToString("N2")</td>
+            </tr>
+        }
+        </tbody>
+    </table>
+</div>
