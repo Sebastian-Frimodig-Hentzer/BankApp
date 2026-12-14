@@ -1,10 +1,58 @@
+:root {
+    --bank-cream: #faf6ee;
+    --bank-surface: #fffdf8;
+    --bank-ink: #302a24;
+    --bank-muted: #73675b;
+    --bank-border: #e4d9c9;
+    --bank-orange: #b94c14;
+    --bank-orange-dark: #91390c;
+    --bank-orange-soft: #f9e7d8;
+    --bs-body-bg: var(--bank-cream);
+    --bs-body-color: var(--bank-ink);
+    --bs-secondary-color: var(--bank-muted);
+    --bs-border-color: var(--bank-border);
+    --bs-primary: var(--bank-orange);
+    --bs-primary-rgb: 185, 76, 20;
+    --bs-link-color: var(--bank-orange);
+    --bs-link-color-rgb: 185, 76, 20;
+    --bs-link-hover-color: var(--bank-orange-dark);
+    --bs-link-hover-color-rgb: 145, 57, 12;
+    --bs-border-radius: 0.375rem;
+    --bs-border-radius-sm: 0.25rem;
+    --bs-border-radius-lg: 0.5rem;
+    --bs-border-radius-xl: 0.5rem;
+    --bs-border-radius-xxl: 0.5rem;
+}
+
 body {
-    background: #f4f7fb;
-    color: #172b43;
+    min-height: 100vh;
+    background: var(--bank-cream);
+    color: var(--bank-ink);
+    font-family: "Segoe UI", system-ui, sans-serif;
+    line-height: 1.6;
+}
+
+h1, h2, h3, h4 {
+    color: var(--bank-ink);
+    font-weight: 650;
+    letter-spacing: -0.025em;
+}
+
+a {
+    text-underline-offset: 0.2em;
 }
 
 .bg-primary {
-    background-color: #113754 !important;
+    background-color: var(--bank-orange) !important;
+}
+
+.navbar {
+    padding-block: 1rem;
+}
+
+.navbar-brand {
+    font-weight: 700;
+    letter-spacing: -0.025em;
 }
 
 .page-heading {
@@ -12,25 +60,112 @@ body {
 }
 
 .page-heading h1 {
-    margin: .25rem 0;
+    margin: 0.25rem 0;
 }
 
 .card {
-    border-color: #dce4ed;
+    --bs-card-bg: var(--bank-surface);
+    --bs-card-border-color: var(--bank-border);
+    --bs-card-border-radius: 0.5rem;
+    box-shadow: 0 2px 8px rgb(48 42 36 / 4%);
+}
+
+.card.table-responsive {
+    overflow: auto;
 }
 
 .form-card {
     max-width: 28rem;
 }
 
+.form-label {
+    font-weight: 600;
+}
+
+.form-control, .form-select {
+    background-color: var(--bank-surface);
+    border-color: var(--bank-border);
+    color: var(--bank-ink);
+}
+
+.form-control:focus, .form-select:focus {
+    background-color: var(--bank-surface);
+    border-color: var(--bank-orange);
+    color: var(--bank-ink);
+    box-shadow: 0 0 0 0.2rem rgb(185 76 20 / 18%);
+}
+
+.btn-primary {
+    --bs-btn-bg: var(--bank-orange);
+    --bs-btn-border-color: var(--bank-orange);
+    --bs-btn-hover-bg: var(--bank-orange-dark);
+    --bs-btn-hover-border-color: var(--bank-orange-dark);
+    --bs-btn-active-bg: var(--bank-orange-dark);
+    --bs-btn-active-border-color: var(--bank-orange-dark);
+    --bs-btn-disabled-bg: var(--bank-orange);
+    --bs-btn-disabled-border-color: var(--bank-orange);
+    --bs-btn-focus-shadow-rgb: 185, 76, 20;
+}
+
+.btn-outline-primary {
+    --bs-btn-color: var(--bank-orange);
+    --bs-btn-border-color: var(--bank-orange);
+    --bs-btn-hover-bg: var(--bank-orange);
+    --bs-btn-hover-border-color: var(--bank-orange);
+    --bs-btn-active-bg: var(--bank-orange-dark);
+    --bs-btn-active-border-color: var(--bank-orange-dark);
+    --bs-btn-disabled-color: var(--bank-orange);
+    --bs-btn-disabled-border-color: var(--bank-orange);
+    --bs-btn-focus-shadow-rgb: 185, 76, 20;
+}
+
+.table {
+    --bs-table-bg: var(--bank-surface);
+    --bs-table-color: var(--bank-ink);
+    --bs-table-border-color: var(--bank-border);
+    --bs-table-striped-bg: #f5eee3;
+    --bs-table-striped-color: var(--bank-ink);
+    --bs-table-hover-bg: var(--bank-orange-soft);
+    --bs-table-hover-color: var(--bank-ink);
+}
+
+.table thead {
+    --bs-table-bg: #efe5d6;
+}
+
 .table > :not(caption) > * > * {
-    padding: .75rem 1rem;
+    padding: 0.85rem 1rem;
 }
 
 .dashboard {
     max-width: 1600px;
 }
 
+.dashboard aside.bg-white {
+    background-color: var(--bank-surface) !important;
+}
+
 .dashboard aside .nav-link {
-    color: #113754;
+    color: var(--bank-ink);
+    border-radius: 0.375rem;
+}
+
+.dashboard aside .nav-link:hover,
+.dashboard aside .nav-link:focus-visible {
+    color: var(--bank-orange-dark);
+    background-color: var(--bank-orange-soft);
+}
+
+.nav-pills {
+    --bs-nav-pills-border-radius: 0.375rem;
+    --bs-nav-pills-link-active-bg: var(--bank-orange);
+}
+
+.dashboard aside .nav-link.active {
+    color: #fff;
+}
+
+:focus-visible {
+    outline: 2px solid var(--bank-orange);
+    outline-offset: 3px;
 }

@@ -7,7 +7,7 @@ Bankapp är ett administrationssystem byggt med ASP.NET Core Razor Pages och EF 
 1. Installera .NET 10 SDK och använd SQL Server med SQL Server Management Studio (SSMS).
 2. Återställ uppgiftens `BankAppDatav2.bak` via **Databases → Restore Database → Device**. Skriv ner databasnamnet du väljer, exempelvis `BankAppData`. Om SQL Server-tjänsten saknar åtkomst till Hämtade filer, placera backupen i en katalog som tjänsten kan läsa.
 3. Om ägarbytet behövs enligt uppgiften kör du `ALTER AUTHORIZATION ON DATABASE::[BankAppData] TO [sa];` med ett konto som har rätt att ändra databasägaren.
-4. Ange anslutningssträngen från lösningens rot. Byt server och databas mot dina lokala namn.
+4. Utvecklingsprofilen använder den lokala standardinstansen `.` och databasen `BankAppData` med Windows-inloggning. Om du valde en annan instans eller ett annat databasnamn, ange din anslutningssträng från lösningens rot.
 
    ```powershell
    dotnet user-secrets set "ConnectionStrings:Bank" "Server=localhost;Database=BankAppData;Integrated Security=True;TrustServerCertificate=True;" --project Bankapp
@@ -15,7 +15,7 @@ Bankapp är ett administrationssystem byggt med ASP.NET Core Razor Pages och EF 
 
    För SQL Server Express kan servern exempelvis heta `localhost\SQLEXPRESS`. Kontot som appen använder ska kunna läsa banktabellerna, uppdatera konton, skapa transaktioner och vid första start skapa Identity-tabeller. Sätt vid behov `ConnectionStrings:Staff` om Identity ska använda en separat databas.
 
-5. Öppna `Bankapp.sln`, välj `Bankapp` och startprofilen **https**, och tryck F5. Från terminalen kan du köra `dotnet run --project Bankapp --launch-profile https`. Vid första start kör appen Identity-migreringen och lägger in roller och testkonton.
+5. Om du kör en debugbyggnad direkt från `Program.cs` utan startprofil använder den `http://localhost:5107`. Öppna annars `Bankapp.sln`, välj `Bankapp` och startprofilen **https**, och tryck F5. Öppna `https://localhost:7216`, eller välj HTTP-profilen för `http://localhost:5107` om utvecklingscertifikatet saknas. Från terminalen kan du köra `dotnet run --project Bankapp --launch-profile https`. Vid första start kör appen Identity-migreringen och lägger in roller och testkonton.
 
 | Roll | E-post | Lokalt testlösenord |
 | --- | --- | --- |

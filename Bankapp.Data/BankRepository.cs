@@ -15,7 +15,7 @@ public sealed class BankRepository(BankContext db)
     {
         var countries = await db.Customers.GroupBy(c => c.Country)
             .Select(g => new { Country = g.Key, Count = g.Count() }).ToListAsync();
-        // Ett gemensamt konto räknas bara en gång per land.
+        
         var accounts = await db.Dispositions
             .Select(d => new { d.Customer.Country, d.AccountId, d.Account.Balance })
             .Distinct().GroupBy(a => a.Country)
@@ -60,9 +60,7 @@ public sealed class BankRepository(BankContext db)
             return "Ange ett annat mottagarkonto.";
 
         await using var transaction = await db.Database.BeginTransactionAsync(IsolationLevel.Serializable);
-
-        // Bankdatabasen kräver unika transaktionsnummer och referensnummer.
-        // Låset hålls tills saldon och rader har sparats, även om två kassörer arbetar samtidigt.
+        
         var numbers = (await db.Database.SqlQueryRaw<LedgerNumbers>(
             """
             SELECT COALESCE(MAX(TransactionId), 0) AS LastId,

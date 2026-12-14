@@ -14,7 +14,7 @@
         @foreach (var country in Model.Countries)
         {
             <tr>
-                <th scope="row">@(country.Country ?? "Okänt")</th>
+                <th scope="row">@(country.Country ?? "Okänd")</th>
                 <td class="text-end">@country.Customers.ToString("N0")</td>
                 <td class="text-end">@country.Accounts.ToString("N0")</td>
                 <td class="text-end">@country.Balance.ToString("N2")</td>

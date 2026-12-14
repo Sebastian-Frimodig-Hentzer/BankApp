@@ -34,6 +34,7 @@
         <thead><tr><th>Kundnummer</th><th>Personnummer</th><th>Namn</th><th>Adress</th><th>Stad</th></tr></thead>
         <tbody>
         @foreach (var customer in Model.Results.Items)
+        
         {
             <tr>
                 <td>@customer.CustomerId</td>
